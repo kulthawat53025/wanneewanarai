@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>wanneewanarai</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="header-container">
+        <h1 id="year-text">2026</h1>
+        <div id="date-display"></div>
+    </div>
+
+    <div id="calendar-wrapper">
+        <div id="month-labels">
+            <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span>
+            <span>May</span><span>Jun</span><span>Jul</span><span>Aug</span>
+            <span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+        </div>
+        <div id="calendar-container"></div>
+    </div>
+
+    <div id="central-ui">
+        
+        <div id="log-view">
+            <h3 class="ui-title">Log Today</h3>
+            <div id="swatch-container">
+                <input type="color" id="hiddenColorPicker" value="#1a1a1a">
+                <div id="visual-square"></div>
+            </div>
+            <div class="input-group">
+                <input type="text" id="wordInput" placeholder="Word of the day..." maxlength="15" autocomplete="off">
+                <button id="confirmBtn">Confirm & Lock</button>
+            </div>
+        </div>
+
+        <div id="locked-view" style="display: none;">
+            
+            <div class="center-group">
+                <div id="locked-square"></div>
+                <div id="locked-hex">#000000</div>
+            </div>
+            
+            <div class="locked-text-content">
+                <h3 class="ui-title">Today's Word</h3>
+                <div id="locked-word">WORD</div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="word-history"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
