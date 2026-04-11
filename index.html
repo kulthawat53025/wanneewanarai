@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>wanneewanarai</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habit 2026</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -24,7 +24,6 @@
     </div>
 
     <div id="central-ui">
-        
         <div id="log-view">
             <h3 class="ui-title">Select your today's color</h3>
             <div id="swatch-container">
@@ -32,20 +31,21 @@
                 <div id="visual-square"></div>
             </div>
             <div class="input-group">
-                <input type="text" id="wordInput" placeholder="Word of the day..." maxlength="20" autocomplete="off">
+                <input type="text" id="wordInput" placeholder="Word of the day..." maxlength="15" autocomplete="off">
                 <button id="confirmBtn">Confirm & Lock</button>
             </div>
         </div>
 
         <div id="locked-view" style="display: none;">
+            <h3 class="ui-title">Today's Color</h3>
             <div id="locked-square"></div>
             <div id="locked-hex">#000000</div>
+            
             <div class="locked-text-content">
-                <h3 class="ui-title">Today's Word</h3>
-                <h2 id="locked-word">WORD</h2>
+                <h3 class="ui-title" style="margin-top: 20px;">Today's Word</h3>
+                <div id="locked-word">WORD</div>
             </div>
         </div>
-
     </div>
 
     <div id="word-history"></div>
