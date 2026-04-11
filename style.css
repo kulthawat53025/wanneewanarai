@@ -9,14 +9,14 @@ html, body {
     overflow-x: hidden;
 }
 
-/* 1. TOP BORDER TEXT (Matches Date Color) */
+/* 1. TOP BORDER TEXT (Date Color #888) */
 body::before {
     content: "หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง";
     position: absolute; top: 10px; left: 0; width: 100%;
     font-size: 0.8rem; color: #888; font-style: italic; white-space: nowrap; overflow: hidden; z-index: 0;
 }
 
-/* 2. BOTTOM BORDER TEXT (Matches Date Color) */
+/* 2. BOTTOM BORDER TEXT (Date Color #888) */
 body::after {
     content: "justanegg justanegg justanegg justanegg justanegg justanegg justanegg justanegg justanegg justanegg justanegg justanegg justanegg justanegg justanegg justanegg justanegg justanegg justanegg justanegg justanegg justanegg justanegg justanegg justanegg justanegg";
     position: absolute; bottom: 20px; left: 0; width: 100%;
@@ -56,10 +56,9 @@ html::after {
 
 .ui-title { 
     font-size: 0.85rem; color: #fff; text-transform: uppercase; 
-    letter-spacing: 0.1em; margin: 0 0 8px 0; /* Tightened title margin */
+    letter-spacing: 0.1em; margin: 0 0 8px 0; 
 }
 
-/* Viewport for scaling */
 #log-view, #locked-view { display: flex; flex-direction: column; gap: 10px; }
 
 #swatch-container, #locked-square {
@@ -74,15 +73,18 @@ html::after {
 #locked-hex { font-size: 0.9rem; color: #fff; font-family: monospace; margin-bottom: 10px; }
 
 #locked-word {
-    font-weight: 800; font-style: italic; text-transform: uppercase; 
-    line-height: 0.8; /* Extremely tight line height for a bold look */
+    font-weight: 800; 
+    font-style: italic; 
+    text-transform: uppercase; 
+    line-height: 1.1; /* Increased for Thai character safety */
     color: #fff; 
     white-space: nowrap; 
     display: inline-block;
-    margin-top: -5px; /* Pulls word even closer to label */
+    padding-top: 15px; /* Moves the word lower */
+    margin-top: -10px; 
 }
 
-/* 7. WORD HISTORY (Matches Date Color) */
+/* 7. WORD HISTORY (Date Color #888) */
 #word-history {
     position: absolute; top: 920px; left: 45px; right: 80px;
     display: flex; flex-wrap: wrap; gap: 10px; color: #888; font-size: 0.8rem;
