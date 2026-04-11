@@ -1,106 +1,105 @@
-/* --- System Reset --- */
+/* --- 1. BASE SETUP --- */
 html, body {
     margin: 0;
     padding: 0;
     background-color: #121212;
     color: #e0e0e0;
     font-family: 'Inter', sans-serif;
-    min-height: 130vh; /* Allows scrolling on long word histories */
+    min-height: 125vh; /* Extra height for scrolling */
     position: relative;
     overflow-x: hidden;
 }
 
-/* --- Decorative Border Text --- */
+/* --- 2. DECORATIVE BORDERS --- */
 body::before {
     content: "หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง";
     position: absolute; top: 10px; left: 0; width: 100%;
-    font-size: 0.75rem; color: #222; font-style: italic; white-space: nowrap; overflow: hidden; z-index: 0;
+    font-size: 0.8rem; color: #222; font-style: italic; white-space: nowrap; overflow: hidden; z-index: 0;
 }
 
 body::after {
     content: "theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface";
     position: absolute; bottom: 20px; left: 0; width: 100%;
-    font-size: 0.75rem; color: #222; font-style: italic; white-space: nowrap; overflow: hidden; z-index: 0;
+    font-size: 0.8rem; color: #222; font-style: italic; white-space: nowrap; overflow: hidden; z-index: 0;
 }
 
-/* --- Right Green Bar --- */
+/* --- 3. NEON GREEN ACCENT (Right Side) --- */
 html::after {
     content: "";
-    position: absolute; top: 0; right: 0;
-    width: 6vw; height: 100%; 
-    background-color: #2CFF05; z-index: 10;
+    position: absolute; 
+    top: 0; 
+    right: 0;
+    width: 40px; 
+    height: 100%; 
+    background-color: #2CFF05; 
+    z-index: 10;
 }
 
-/* --- Header --- */
-#header-container { position: absolute; top: 70px; left: 40px; }
+/* --- 4. HEADER --- */
+#header-container { position: absolute; top: 60px; left: 40px; }
 #year-text { font-size: 8rem; font-weight: 800; margin: 0; line-height: 0.8; letter-spacing: -0.05em; color: #ffffff; }
-#date-display { font-size: 1.3rem; color: #888; margin-top: 15px; font-weight: 300; }
+#date-display { font-size: 1.2rem; color: #888; margin-top: 15px; }
 
-/* --- Calendar (Aligned to Month Labels) --- */
-#calendar-wrapper { position: absolute; top: 260px; left: 45px; }
-#month-labels { 
-    display: grid; 
-    grid-template-columns: repeat(12, 12px); 
-    gap: 4px; 
-    margin-bottom: 12px; 
-}
+/* --- 5. CALENDAR GRID --- */
+#calendar-wrapper { position: absolute; top: 250px; left: 45px; }
+#month-labels { display: grid; grid-template-columns: repeat(12, 12px); gap: 4px; margin-bottom: 10px; }
 #month-labels span { 
     font-size: 0.65rem; color: #555; font-weight: 600; text-transform: uppercase; 
-    writing-mode: vertical-lr; transform: rotate(180deg); height: 28px; display: flex; align-items: center;
+    writing-mode: vertical-lr; transform: rotate(180deg); height: 25px; display: flex; align-items: center;
 }
-#calendar-container { 
-    display: grid; grid-template-columns: repeat(12, 12px); grid-auto-flow: column; grid-template-rows: repeat(31, 12px); gap: 4px; 
-}
-.day-square { width: 12px; height: 12px; background-color: #222; border-radius: 2px; transition: background 0.3s; }
+#calendar-container { display: grid; grid-template-columns: repeat(12, 12px); grid-auto-flow: column; grid-template-rows: repeat(31, 12px); gap: 4px; }
+.day-square { width: 12px; height: 12px; background-color: #222; border-radius: 2px; }
 
-/* --- Central UI Layout --- */
+/* --- 6. CENTRAL UI (Pushed Right) --- */
 #central-ui {
-    position: absolute; top: 270px; left: 260px;
-    width: 320px; z-index: 5;
+    position: absolute; 
+    top: 260px; 
+    left: 350px; /* Pushed significantly to the right of the calendar */
+    width: 320px; 
+    z-index: 5;
 }
 
-#log-view, #locked-view {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
+.ui-title { font-size: 0.9rem; color: #ffffff; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px; }
 
-.ui-title { font-size: 0.85rem; color: #555; text-transform: uppercase; letter-spacing: 0.1em; margin: 0; }
-
-#swatch-container, #locked-square {
-    width: 300px; height: 300px; border-radius: 12px; position: relative;
-}
+/* Log Mode */
+#log-view { display: flex; flex-direction: column; gap: 15px; }
+#swatch-container { width: 280px; height: 280px; border-radius: 12px; position: relative; }
 #visual-square { width: 100%; height: 100%; border: 2px dashed #333; background-color: #1a1a1a; border-radius: 12px; }
 #hiddenColorPicker { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.input-group { display: flex; flex-direction: column; gap: 10px; width: 280px; }
+#wordInput { padding: 15px; background: #1a1a1a; border: 1px solid #333; color: #fff; border-radius: 8px; font-size: 1rem; }
+#confirmBtn { padding: 15px; background: #fff; color: #000; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; }
 
-.input-group { display: flex; flex-direction: column; gap: 12px; width: 300px; }
-#wordInput { padding: 18px; background: #1a1a1a; border: 1px solid #333; color: #fff; border-radius: 10px; font-size: 1.1rem; outline: none; }
-#confirmBtn { padding: 18px; background: #fff; color: #000; border: none; border-radius: 10px; font-weight: 800; font-size: 1rem; cursor: pointer; transition: 0.2s; }
-#confirmBtn:hover { background: #ccc; }
+/* Locked Mode */
+#locked-view { display: flex; flex-direction: column; gap: 10px; }
+#locked-square { width: 280px; height: 280px; border-radius: 12px; }
+#locked-hex { font-size: 1rem; color: #ffffff; font-family: monospace; margin-top: 5px; }
 
-/* --- Locked Word Styles --- */
-#locked-hex { font-size: 1.1rem; color: #444; font-family: monospace; margin-top: -5px; }
 #locked-word {
-    font-weight: 800; font-style: italic; text-transform: uppercase; line-height: 0.85;
-    color: #fff; margin: 0; word-break: break-word; width: 50vw;
+    font-weight: 800; 
+    font-style: italic; 
+    text-transform: uppercase; 
+    line-height: 0.85;
+    color: #fff; 
+    white-space: nowrap; /* Prevents "LOVE" or other words from splitting */
+    display: inline-block;
 }
 
-/* --- History --- */
+/* --- 7. WORD HISTORY --- */
 #word-history {
-    position: absolute; top: 900px; left: 45px; right: 10vw;
-    display: flex; flex-wrap: wrap; gap: 12px; color: #333; font-size: 0.8rem;
-    font-weight: 600; text-transform: uppercase; padding-bottom: 50px;
+    position: absolute; top: 900px; left: 45px; right: 80px;
+    display: flex; flex-wrap: wrap; gap: 10px; color: #222; font-size: 0.8rem;
+    font-weight: 600; text-transform: uppercase;
 }
 
-/* --- Mobile Scaling Magic --- */
-@media (max-width: 900px) {
-    body { transform: scale(0.68); transform-origin: top left; width: 147%; height: 147%; }
-    #central-ui { left: 250px; }
+/* --- 8. MOBILE SCALING --- */
+@media (max-width: 950px) {
+    body { transform: scale(0.65); transform-origin: top left; width: 154%; height: 154%; }
+    #central-ui { left: 340px; }
 }
 
 @media (max-width: 600px) {
-    body { transform: scale(0.5); transform-origin: top left; width: 200%; height: 200%; }
-    #central-ui { left: 245px; }
+    body { transform: scale(0.48); width: 208%; height: 208%; }
+    #central-ui { left: 330px; }
 }
-
 
