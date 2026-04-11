@@ -74,13 +74,13 @@ document.addEventListener('DOMContentLoaded', () => {
             // --- MAXIMIZED FONT SCALING ---
             let len = word.length;
             if (len <= 4) {
-                lockedWord.style.fontSize = "10rem"; // Massive for short words
+                lockedWord.style.fontSize = "10rem";
             } else if (len <= 7) {
                 lockedWord.style.fontSize = "7rem";
             } else if (len <= 12) {
                 lockedWord.style.fontSize = "4.5rem";
             } else {
-                lockedWord.style.fontSize = "3rem"; // Scale for long phrases
+                lockedWord.style.fontSize = "3rem";
             }
         }
     }
