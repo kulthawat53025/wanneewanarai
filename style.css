@@ -1,124 +1,224 @@
-/* FORCE RESET */
+
+/* 1. RESET & BASE */
+* {
+    box-sizing: border-box;
+}
+
 html, body {
     margin: 0;
     padding: 0;
     width: 100%;
-    min-height: 100%;
     background-color: #121212;
-    position: relative;
+    color: #e0e0e0;
+    font-family: 'Inter', sans-serif;
     overflow-x: hidden;
 }
 
 body {
-    font-family: 'Inter', sans-serif;
-    color: #e0e0e0;
-    display: block !important; /* Force block layout */
-    padding-bottom: 120px; 
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 60px 20px 100px 40px; /* Space for top and bottom text */
 }
 
-/* 1. Top border text */
+/* 2. DECORATIVE BORDERS */
 body::before {
-    content: "หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง";
-    display: block;
+    content: "หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง";
     position: absolute;
-    top: 5px;
+    top: 10px;
     left: 0;
     width: 100%;
-    white-space: nowrap;
-    overflow: hidden;
-    font-size: 0.8rem;
+    font-size: 0.7rem;
     color: #333;
     font-style: italic;
+    white-space: nowrap;
+    overflow: hidden;
     z-index: 1;
 }
 
-/* 2. Bottom border text (theeggface) */
 body::after {
-    content: "theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface";
-    display: block;
+    content: "theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface";
     position: absolute;
-    bottom: 20px; 
+    bottom: 10px;
     left: 0;
     width: 100%;
-    white-space: nowrap;
-    overflow: hidden;
-    font-size: 0.8rem;
+    font-size: 0.7rem;
     color: #333;
     font-style: italic;
+    white-space: nowrap;
+    overflow: hidden;
     z-index: 1;
 }
 
-/* 3. Green Rectangle - Attached to PAGE (stays on the right) */
+/* 3. NEON GREEN ACCENT (Stays on the right) */
 html::after {
     content: "";
-    position: absolute; 
+    position: fixed;
     top: 0;
     right: 0;
-    width: 8vw; 
-    height: 100%; 
+    width: 6vw;
+    height: 100vh;
     background-color: #2CFF05;
-    z-index: 10; 
+    z-index: 10;
 }
 
-#header-container { position: absolute; top: 60px; left: 40px; }
-#year-text { font-size: 8rem; font-weight: 800; margin: 0; line-height: 0.8; letter-spacing: -0.05em; color: #ffffff; }
-#date-display { font-size: 1.2rem; color: #888; margin-top: 10px; }
+/* 4. HEADER SECTION */
+#header-container {
+    margin-bottom: 40px;
+}
 
-#calendar-wrapper { position: absolute; top: 250px; left: 45px; }
-#month-labels { display: grid; grid-template-columns: repeat(12, 12px); gap: 4px; margin-bottom: 10px; }
-#month-labels span { font-size: 0.6rem; color: #444; writing-mode: vertical-lr; transform: rotate(180deg); height: 25px; }
-#calendar-container { display: grid; grid-template-columns: repeat(12, 12px); grid-auto-flow: column; grid-template-rows: repeat(31, 12px); gap: 4px; }
-.day-square { width: 12px; height: 12px; background-color: #222; border-radius: 2px; }
+#year-text {
+    font-size: 6rem;
+    font-weight: 800;
+    margin: 0;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: #ffffff;
+}
 
-/* --- Central UI --- */
+#date-display {
+    font-size: 1.2rem;
+    color: #888;
+    margin-top: 5px;
+}
+
+/* 5. CALENDAR GRID */
+#calendar-wrapper {
+    margin-bottom: 50px;
+}
+
+#month-labels {
+    display: grid;
+    grid-template-columns: repeat(12, 12px);
+    gap: 4px;
+    margin-bottom: 8px;
+}
+
+#month-labels span {
+    font-size: 0.5rem;
+    color: #444;
+    writing-mode: vertical-lr;
+    transform: rotate(180deg);
+    height: 20px;
+}
+
+#calendar-container {
+    display: grid;
+    grid-template-columns: repeat(12, 12px);
+    grid-auto-flow: column;
+    grid-template-rows: repeat(31, 12px);
+    gap: 4px;
+}
+
+.day-square {
+    width: 12px;
+    height: 12px;
+    background-color: #222;
+    border-radius: 2px;
+}
+
+/* 6. MAIN INTERFACE (VERTICAL STACK) */
 #central-ui {
-    position: absolute;
-    top: 300px; /* Pushed down a bit more */
-    left: 320px; 
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 350px; /* Limits size on mobile */
     z-index: 5;
-    width: 400px;
 }
 
-/* MANDATORY VERTICAL STACK */
 #log-view {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
 
-.ui-title { font-size: 1rem; color: #666; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 0.1em; }
-
-#swatch-container { 
-    position: relative; 
-    width: 375px; 
-    height: 375px; 
-    margin-bottom: 30px !important; /* Force space below the square */
-    display: block;
+.ui-title {
+    font-size: 0.9rem;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin: 0;
 }
 
-#visual-square { width: 100%; height: 100%; border-radius: 15px; border: 2px dashed #333; background-color: #1a1a1a; }
-#hiddenColorPicker { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-
-/* Input Group sits under square */
-.input-group { 
-    display: flex !important; 
-    flex-direction: column !important; 
-    gap: 15px; 
-    width: 375px; 
-    margin-top: 20px;
+#swatch-container {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    position: relative;
 }
 
-#wordInput { padding: 20px; background: #1a1a1a; border: 1px solid #333; color: #fff; border-radius: 12px; font-size: 1.2rem; }
-#confirmBtn { padding: 18px; background: #fff; color: #000; border: none; border-radius: 12px; font-weight: 800; cursor: pointer; }
-
-/* MOBILE SCALING */
-@media (max-width: 900px) {
-    body { 
-        transform: scale(0.6); 
-        transform-origin: top left; 
-        width: 166.6%; 
-        height: 166.6%; 
-    }
+#visual-square {
+    width: 100%;
+    height: 100%;
+    background-color: #1a1a1a;
+    border: 2px dashed #333;
+    border-radius: 12px;
 }
+
+#hiddenColorPicker {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#wordInput {
+    width: 100%;
+    padding: 15px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    color: #fff;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+#confirmBtn {
+    width: 100%;
+    padding: 15px;
+    background: #fff;
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* 7. LOCKED VIEW */
+#locked-view {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#locked-square {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+}
+
+#locked-word {
+    font-size: 4rem;
+    font-weight: 800;
+    font-style: italic;
+    text-transform: uppercase;
+    line-height: 1;
+    word-break: break-all;
+}
+
+/* 8. HISTORY */
+#word-history {
+    margin-top: 50px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: #444;
+    font-size: 0.7rem;
+}
+
 
 
