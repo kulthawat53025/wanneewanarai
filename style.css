@@ -1,26 +1,24 @@
-html {
-    /* Important: allows the green bar to stretch the full height of the content */
-    position: relative;
+/* FORCE RESET */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
     min-height: 100%;
+    background-color: #121212;
+    position: relative;
+    overflow-x: hidden;
 }
 
 body {
-    background-color: #121212;
-    color: #e0e0e0;
     font-family: 'Inter', sans-serif;
-    margin: 0;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    overflow-x: hidden;
-    position: relative;
-    /* Adds space at the bottom so theeggface text doesn't overlap content */
-    padding-bottom: 80px; 
+    color: #e0e0e0;
+    display: block !important; /* Force block layout */
+    padding-bottom: 120px; 
 }
 
-/* 1. Top border text (Stay at the top) */
+/* 1. Top border text */
 body::before {
-    content: "หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง";
+    content: "หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง";
     display: block;
     position: absolute;
     top: 5px;
@@ -31,15 +29,15 @@ body::before {
     font-size: 0.8rem;
     color: #333;
     font-style: italic;
-    z-index: 1; 
+    z-index: 1;
 }
 
-/* 2. Bottom border text (Anchored at the very end of the page) */
+/* 2. Bottom border text (theeggface) */
 body::after {
-    content: "theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface";
+    content: "theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface";
     display: block;
     position: absolute;
-    bottom: 20px; /* Fixed at the bottom of the scrollable content */
+    bottom: 20px; 
     left: 0;
     width: 100%;
     white-space: nowrap;
@@ -50,126 +48,77 @@ body::after {
     z-index: 1;
 }
 
-/* 3. Green Rectangle - Attached to the PAGE, not the screen */
+/* 3. Green Rectangle - Attached to PAGE (stays on the right) */
 html::after {
     content: "";
-    position: absolute; /* Changed from fixed to absolute */
+    position: absolute; 
     top: 0;
     right: 0;
-    width: 5vw; 
-    height: 100%; /* This stretches to the full height of the entire page */
+    width: 8vw; 
+    height: 100%; 
     background-color: #2CFF05;
     z-index: 10; 
 }
 
-#header-container { position: absolute; top: 40px; left: 40px; z-index: 5; }
+#header-container { position: absolute; top: 60px; left: 40px; }
 #year-text { font-size: 8rem; font-weight: 800; margin: 0; line-height: 0.8; letter-spacing: -0.05em; color: #ffffff; }
 #date-display { font-size: 1.2rem; color: #888; margin-top: 10px; }
 
-#calendar-wrapper { position: absolute; top: 220px; left: 45px; z-index: 5; }
+#calendar-wrapper { position: absolute; top: 250px; left: 45px; }
 #month-labels { display: grid; grid-template-columns: repeat(12, 12px); gap: 4px; margin-bottom: 10px; }
 #month-labels span { font-size: 0.6rem; color: #444; writing-mode: vertical-lr; transform: rotate(180deg); height: 25px; }
 #calendar-container { display: grid; grid-template-columns: repeat(12, 12px); grid-auto-flow: column; grid-template-rows: repeat(31, 12px); gap: 4px; }
 .day-square { width: 12px; height: 12px; background-color: #222; border-radius: 2px; }
 
-/* --- Central UI Anchor --- */
+/* --- Central UI --- */
 #central-ui {
     position: absolute;
-    top: 255px;
+    top: 300px; /* Pushed down a bit more */
     left: 320px; 
     z-index: 5;
+    width: 400px;
 }
 
-/* Stacks color square below the text */
+/* MANDATORY VERTICAL STACK */
 #log-view {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
 }
 
-.ui-title { 
-    font-size: 1rem; 
-    color: #666; 
-    font-weight: 400; 
-    margin-bottom: 15px; 
-    text-transform: uppercase; 
-    letter-spacing: 0.1em; 
-}
+.ui-title { font-size: 1rem; color: #666; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 0.1em; }
 
 #swatch-container { 
     position: relative; 
     width: 375px; 
     height: 375px; 
-    margin-bottom: 25px; 
+    margin-bottom: 30px !important; /* Force space below the square */
+    display: block;
 }
 
 #visual-square { width: 100%; height: 100%; border-radius: 15px; border: 2px dashed #333; background-color: #1a1a1a; }
 #hiddenColorPicker { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 
-/* Input Group sits directly under the square */
+/* Input Group sits under square */
 .input-group { 
-    display: flex; 
-    flex-direction: column; 
+    display: flex !important; 
+    flex-direction: column !important; 
     gap: 15px; 
     width: 375px; 
+    margin-top: 20px;
 }
 
-#wordInput { 
-    padding: 20px; 
-    background: #1a1a1a; 
-    border: 1px solid #333; 
-    color: #fff; 
-    border-radius: 12px; 
-    font-size: 1.2rem; 
-    outline: none; 
+#wordInput { padding: 20px; background: #1a1a1a; border: 1px solid #333; color: #fff; border-radius: 12px; font-size: 1.2rem; }
+#confirmBtn { padding: 18px; background: #fff; color: #000; border: none; border-radius: 12px; font-weight: 800; cursor: pointer; }
+
+/* MOBILE SCALING */
+@media (max-width: 900px) {
+    body { 
+        transform: scale(0.6); 
+        transform-origin: top left; 
+        width: 166.6%; 
+        height: 166.6%; 
+    }
 }
 
-#confirmBtn { 
-    padding: 18px; 
-    background: #fff; 
-    color: #000; 
-    border: none; 
-    border-radius: 12px; 
-    font-weight: 800; 
-    font-size: 1.1rem; 
-    cursor: pointer; 
-}
-
-/* Mode 2: Locked View */
-#locked-view { width: 375px; }
-
-#locked-word {
-    font-size: 15vw;
-    font-weight: 800;
-    color: #fff;
-    line-height: 0.9;
-    text-transform: uppercase;
-    font-style: italic;
-    white-space: nowrap;
-    max-width: 50vw;
-}
-
-.locked-text-content {
-    position: absolute;
-    top: 375px;
-    left: 420px;
-    transform: translateY(-100%);
-}
-
-#word-history {
-    position: absolute;
-    top: 850px;
-    left: 45px;
-    right: 10vw;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    color: #555;
-    font-size: 0.8rem;
-}
-
-/* Mobile scaling */
-@media (max-width: 768px) {
-    body { transform: scale(0.65); transform-origin: top left; width: 154%; height: 154%; }
-}
 
