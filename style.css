@@ -1,0 +1,162 @@
+body {
+    background-color: #121212;
+    color: #e0e0e0;
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    min-height: 120vh; 
+    overflow-x: hidden; 
+    padding-bottom: 150px; 
+    position: relative; 
+}
+
+/* 1. Top border text */
+body::before {
+    content: "หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง";
+    display: block;
+    position: absolute;
+    top: 5px; 
+    left: 0;
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: clip;
+    font-size: 0.8rem;
+    color: #333; 
+    font-style: italic; 
+    z-index: -1; 
+}
+
+/* 2. Bottom border text */
+body::after {
+    content: "theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface";
+    display: block;
+    position: absolute;
+    bottom: -60px; 
+    left: 0;
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: clip;
+    font-size: 0.8rem;
+    color: #333; 
+    font-style: italic; 
+    z-index: -1; 
+}
+
+/* Global Shift Down */
+#header-container,
+#calendar-wrapper {
+    margin-top: 30px; 
+}
+
+#header-container { position: absolute; top: 30px; left: 40px; }
+#year-text { font-size: 8rem; font-weight: 800; margin: 0; line-height: 0.8; letter-spacing: -0.05em; color: #ffffff; }
+#date-display { font-size: 1.5rem; font-weight: 300; color: #888; margin-top: 15px; margin-left: 5px; letter-spacing: 0.02em; }
+
+/* Calendar */
+#calendar-wrapper { position: absolute; top: 220px; left: 45px; }
+#month-labels { display: grid; grid-template-columns: repeat(12, 12px); gap: 4px; margin-bottom: 10px; margin-left: 2px; }
+#month-labels span { font-size: 0.65rem; color: #666; font-weight: 600; text-transform: uppercase; writing-mode: vertical-lr; transform: rotate(180deg); height: 25px; display: flex; align-items: center; }
+#calendar-container { display: grid; grid-template-columns: repeat(12, 12px); grid-auto-flow: column; grid-template-rows: repeat(31, 12px); gap: 4px; }
+.day-square { width: 12px; height: 12px; background-color: #2a2a2a; border-radius: 2px; transition: background-color 0.3s; }
+
+/* --- Central UI Anchor --- */
+#central-ui {
+    position: absolute; 
+    top: 255px; 
+    /* Moved further right from 320px to 400px to accommodate larger size */
+    left: 400px; 
+}
+
+/* Mode 1: Log View */
+#log-view { position: absolute; top: 0; left: 0; display: flex; flex-direction: column; align-items: flex-start; }
+/* Scaled up from 300px to 375px */
+#swatch-container { position: relative; width: 375px; height: 375px; margin-bottom: 20px; }
+
+/* Matches the new 375px width */
+.input-group { display: flex; flex-direction: column; gap: 15px; width: 375px; }
+
+/* Mode 2: Locked View */
+#locked-view { position: absolute; top: 0; left: 0; width: 375px; }
+.center-group { position: absolute; top: 0; left: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 15px; }
+/* Scaled up from 300px to 375px */
+#locked-square { width: 375px; height: 375px; border-radius: 12px; box-shadow: 0 15px 35px rgba(0,0,0,0.6); }
+
+.locked-text-content {
+    position: absolute;
+    /* Aligns bottom to the new 375px height */
+    top: 375px; 
+    transform: translateY(-100%); 
+    /* Pushed further right to clear the larger square (from 340px to 420px) */
+    left: 420px; 
+    white-space: nowrap; 
+    display: flex; 
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+#locked-word { 
+    /* Scaled text up slightly as well (from 9rem to 11rem) */
+    font-size: 11rem; 
+    font-weight: 800; 
+    color: #fff; 
+    line-height: 1; 
+    text-transform: uppercase;
+    margin-top: -10px; 
+    font-style: italic;
+}
+
+/* --- Bottom Word History --- */
+#word-history {
+    position: absolute;
+    top: 785px; 
+    left: 45px; 
+    right: 45px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-family: 'Inter', sans-serif;
+    color: #aaaaaa;
+    font-size: 0.9rem; 
+    font-weight: 600;
+    text-transform: uppercase;
+    line-height: 1.5;
+}
+
+/* --- Neon Green Right Border Accent --- */
+html::after {
+    content: "";
+    position: absolute; 
+    top: 0;
+    right: 0;
+    /* Increased width drastically as requested */
+    width: 60px; 
+    height: 150%; 
+    background-color: #2CFF05;
+}
+
+/* --- Responsive Scaling for Smaller Devices --- */
+/* Scales the entire rigid layout down like a picture on smaller screens */
+@media (max-width: 1100px) {
+    body {
+        transform: scale(0.8);
+        transform-origin: top left;
+        width: 125vw; /* Compensates for the scale-down so the green bar stays at the edge */
+    }
+}
+
+@media (max-width: 800px) {
+    body {
+        transform: scale(0.5);
+        transform-origin: top left;
+        width: 200vw;
+    }
+}
+
+@media (max-width: 500px) {
+    body {
+        transform: scale(0.35);
+        transform-origin: top left;
+        width: 285vw;
+    }
+}
