@@ -1,113 +1,82 @@
-const container = document.getElementById('calendar-container');
+const calendarContainer = document.getElementById('calendar-container');
 const dateDisplay = document.getElementById('date-display');
-const historyContainer = document.getElementById('word-history');
-
-// Log View Elements
-const logView = document.getElementById('log-view');
-const colorPicker = document.getElementById('hiddenColorPicker');
+const hiddenColorPicker = document.getElementById('hiddenColorPicker');
 const visualSquare = document.getElementById('visual-square');
 const wordInput = document.getElementById('wordInput');
 const confirmBtn = document.getElementById('confirmBtn');
+const wordHistory = document.getElementById('word-history');
 
-// Locked View Elements
-const lockedView = document.getElementById('locked-view');
-const lockedSquare = document.getElementById('locked-square');
-const lockedWord = document.getElementById('locked-word');
-const lockedHex = document.getElementById('locked-hex');
-
-// Setup Date
+// 1. Initialize Date & Data
 const today = new Date();
-const start = new Date(today.getFullYear(), 0, 0);
-const diff = today - start;
-const currentDayIdx = Math.floor(diff / (1000 * 60 * 60 * 24));
+const todayKey = `${today.getFullYear()}-${today.getMonth() + 1}-${today.getDate()}`;
+let habits = JSON.parse(localStorage.getItem('habits-2026')) || {};
 
-// Display Current Date
-if(dateDisplay) {
-    dateDisplay.innerText = today.toLocaleDateString('en-US', { month: 'long', day: 'numeric', weekday: 'long' });
-}
-
-// Load save data securely
-let habitData = JSON.parse(localStorage.getItem('habitDatav2')) || {};
-
-function renderGrid() {
-    if(!container) return;
-    container.innerHTML = '';
-    for (let i = 1; i <= 365; i++) {
-        const square = document.createElement('div');
-        square.classList.add('day-square');
-        
-        if (habitData[i] && habitData[i].color) {
-            square.style.backgroundColor = habitData[i].color;
-            square.title = habitData[i].word; 
-        }
-        
-        if (i === currentDayIdx) {
-            square.style.boxShadow = "0 0 10px rgba(255, 255, 255, 0.5)";
-            square.style.border = "1px solid #fff";
-        }
-        container.appendChild(square);
-    }
-}
-
-// Builds the tiny running text at the bottom of the page
-function renderHistory() {
-    if(!historyContainer) return;
-    historyContainer.innerHTML = '';
-    for (let i = 1; i <= 365; i++) {
-        if (habitData[i] && habitData[i].word) {
-            const wordSpan = document.createElement('span');
-            wordSpan.innerText = habitData[i].word + ' • '; 
-            historyContainer.appendChild(wordSpan);
+// 2. Render Calendar
+function renderCalendar() {
+    calendarContainer.innerHTML = '';
+    // 12 Months, 31 Days
+    for (let m = 0; m < 12; m++) {
+        for (let d = 1; d <= 31; d++) {
+            const square = document.createElement('div');
+            square.className = 'day-square';
+            const key = `2026-${m + 1}-${d}`;
+            if (habits[key]) square.style.backgroundColor = habits[key].color;
+            calendarContainer.appendChild(square);
         }
     }
 }
 
+// 3. Update UI & Text Scaling
 function updateUI() {
-    if (!logView || !lockedView) return;
-    
-    if (habitData[currentDayIdx]) {
-        // Today is logged
+    const data = habits[todayKey];
+    const logView = document.getElementById('log-view');
+    const lockedView = document.getElementById('locked-view');
+    const lockedWord = document.getElementById('locked-word');
+    const lockedSquare = document.getElementById('locked-square');
+    const lockedHex = document.getElementById('locked-hex');
+
+    if (data) {
         logView.style.display = 'none';
-        lockedView.style.display = 'block';
-        
-        const data = habitData[currentDayIdx];
-        if(lockedSquare) lockedSquare.style.backgroundColor = data.color;
-        if(lockedWord) lockedWord.innerText = data.word;
-        if(lockedHex) lockedHex.innerText = data.color.toUpperCase();
+        lockedView.style.display = 'flex';
+        lockedWord.innerText = data.word;
+        lockedSquare.style.backgroundColor = data.color;
+        lockedHex.innerText = data.color;
+
+        // --- Font Scaling Logic ---
+        let len = data.word.length;
+        if (len <= 4) lockedWord.style.fontSize = "9rem";
+        else if (len <= 8) lockedWord.style.fontSize = "5.5rem";
+        else if (len <= 12) lockedWord.style.fontSize = "3.8rem";
+        else lockedWord.style.fontSize = "2.5rem";
+
     } else {
-        // Needs logging
         logView.style.display = 'flex';
         lockedView.style.display = 'none';
     }
+
+    // Update History List
+    wordHistory.innerHTML = Object.values(habits)
+        .map(h => `<span>${h.word} •</span>`)
+        .join(' ');
 }
 
-// Live update square color while picking
-if(colorPicker) {
-    colorPicker.addEventListener('input', (e) => {
-        if(visualSquare) {
-            visualSquare.style.backgroundColor = e.target.value;
-            visualSquare.style.border = "none";
-        }
-    });
-}
+// 4. Event Listeners
+hiddenColorPicker.addEventListener('input', (e) => {
+    visualSquare.style.backgroundColor = e.target.value;
+});
 
-// Confirm Button Action
-if(confirmBtn) {
-    confirmBtn.addEventListener('click', () => {
-        const chosenColor = colorPicker.value;
-        const chosenWord = wordInput.value.trim() || "DONE"; 
-        
-        // Save to browser memory
-        habitData[currentDayIdx] = { color: chosenColor, word: chosenWord };
-        localStorage.setItem('habitDatav2', JSON.stringify(habitData));
-        
-        renderGrid();
-        renderHistory();
-        updateUI();
-    });
-}
+confirmBtn.addEventListener('click', () => {
+    const word = wordInput.value.trim();
+    const color = hiddenColorPicker.value;
+    if (!word) return alert("Please enter a word!");
 
-// Initialize on Load
-renderGrid();
-renderHistory();
+    habits[todayKey] = { word, color };
+    localStorage.setItem('habits-2026', JSON.stringify(habits));
+    renderCalendar();
+    updateUI();
+});
+
+// Init
+dateDisplay.innerText = today.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+renderCalendar();
 updateUI();
