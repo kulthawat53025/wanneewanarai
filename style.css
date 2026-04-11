@@ -1,105 +1,58 @@
-
-/* 1. RESET & BASE */
-* {
-    box-sizing: border-box;
-}
-
+/* 1. BASE SETUP */
 html, body {
     margin: 0;
     padding: 0;
-    width: 100%;
     background-color: #121212;
     color: #e0e0e0;
     font-family: 'Inter', sans-serif;
-    overflow-x: hidden;
-}
-
-body {
     min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    padding: 60px 20px 100px 40px; /* Space for top and bottom text */
+    overflow-x: hidden;
+    position: relative;
 }
 
 /* 2. DECORATIVE BORDERS */
 body::before {
-    content: "หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง";
+    content: "หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง หลี่ฟู่เฉียง";
     position: absolute;
-    top: 10px;
-    left: 0;
-    width: 100%;
-    font-size: 0.7rem;
-    color: #333;
-    font-style: italic;
-    white-space: nowrap;
-    overflow: hidden;
-    z-index: 1;
+    top: 5px; left: 0; width: 100%;
+    font-size: 0.7rem; color: #222; font-style: italic;
+    white-space: nowrap; overflow: hidden; z-index: 0;
 }
 
 body::after {
-    content: "theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface";
+    content: "theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface theeggface";
     position: absolute;
-    bottom: 10px;
-    left: 0;
-    width: 100%;
-    font-size: 0.7rem;
-    color: #333;
-    font-style: italic;
-    white-space: nowrap;
-    overflow: hidden;
-    z-index: 1;
+    bottom: 10px; left: 0; width: 100%;
+    font-size: 0.7rem; color: #222; font-style: italic;
+    white-space: nowrap; overflow: hidden; z-index: 0;
 }
 
-/* 3. NEON GREEN ACCENT (Stays on the right) */
+/* 3. RESPONSIVE GREEN BAR */
 html::after {
     content: "";
-    position: fixed;
-    top: 0;
-    right: 0;
-    width: 6vw;
-    height: 100vh;
+    position: absolute;
+    top: 0; right: 0;
+    width: 6vw; height: 100%;
     background-color: #2CFF05;
     z-index: 10;
 }
 
-/* 4. HEADER SECTION */
+/* 4. POSITIONS (THE GRID & HEADER) */
 #header-container {
-    margin-bottom: 40px;
+    position: absolute;
+    top: 50px; left: 40px;
 }
 
 #year-text {
-    font-size: 6rem;
-    font-weight: 800;
-    margin: 0;
-    line-height: 1;
-    letter-spacing: -0.05em;
-    color: #ffffff;
+    font-size: 8rem; font-weight: 800; margin: 0; line-height: 0.8;
+    letter-spacing: -0.05em; color: #ffffff;
 }
 
-#date-display {
-    font-size: 1.2rem;
-    color: #888;
-    margin-top: 5px;
-}
+#date-display { font-size: 1.2rem; color: #888; margin-top: 10px; }
 
-/* 5. CALENDAR GRID */
 #calendar-wrapper {
-    margin-bottom: 50px;
-}
-
-#month-labels {
-    display: grid;
-    grid-template-columns: repeat(12, 12px);
-    gap: 4px;
-    margin-bottom: 8px;
-}
-
-#month-labels span {
-    font-size: 0.5rem;
-    color: #444;
-    writing-mode: vertical-lr;
-    transform: rotate(180deg);
-    height: 20px;
+    position: absolute;
+    top: 240px; left: 45px;
 }
 
 #calendar-container {
@@ -110,114 +63,89 @@ html::after {
     gap: 4px;
 }
 
-.day-square {
-    width: 12px;
-    height: 12px;
-    background-color: #222;
-    border-radius: 2px;
-}
+.day-square { width: 12px; height: 12px; background-color: #222; border-radius: 2px; }
 
-/* 6. MAIN INTERFACE (VERTICAL STACK) */
+/* 5. CENTRAL UI (MOVED TO THE RIGHT OF CALENDAR) */
 #central-ui {
+    position: absolute;
+    top: 255px;
+    left: 280px; /* Sits to the right of the 12-column calendar */
     display: flex;
     flex-direction: column;
-    width: 100%;
-    max-width: 350px; /* Limits size on mobile */
+    width: 300px;
     z-index: 5;
 }
 
 #log-view {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    align-items: flex-start;
 }
 
 .ui-title {
-    font-size: 0.9rem;
-    color: #666;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    margin: 0;
+    font-size: 0.8rem; color: #555; text-transform: uppercase;
+    letter-spacing: 0.1em; margin-bottom: 15px;
 }
 
 #swatch-container {
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    position: relative;
+    width: 300px; height: 300px;
+    position: relative; margin-bottom: 20px;
 }
 
 #visual-square {
-    width: 100%;
-    height: 100%;
-    background-color: #1a1a1a;
-    border: 2px dashed #333;
-    border-radius: 12px;
+    width: 100%; height: 100%;
+    background-color: #1a1a1a; border: 2px dashed #333; border-radius: 12px;
 }
 
 #hiddenColorPicker {
-    position: absolute;
-    top: 0; left: 0; width: 100%; height: 100%;
-    opacity: 0;
-    cursor: pointer;
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    opacity: 0; cursor: pointer;
 }
 
-.input-group {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
+.input-group { width: 100%; display: flex; flex-direction: column; gap: 10px; }
 
 #wordInput {
-    width: 100%;
-    padding: 15px;
-    background: #1a1a1a;
-    border: 1px solid #333;
-    color: #fff;
-    border-radius: 8px;
-    font-size: 1rem;
+    padding: 15px; background: #1a1a1a; border: 1px solid #333;
+    color: #fff; border-radius: 8px; font-size: 1rem;
 }
 
 #confirmBtn {
-    width: 100%;
-    padding: 15px;
-    background: #fff;
-    color: #000;
-    border: none;
-    border-radius: 8px;
-    font-weight: 700;
-    cursor: pointer;
+    padding: 15px; background: #fff; color: #000;
+    border: none; border-radius: 8px; font-weight: 700; cursor: pointer;
 }
 
-/* 7. LOCKED VIEW */
-#locked-view {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-#locked-square {
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    border-radius: 12px;
-}
-
+/* 6. LOCKED VIEW & TEXT SHRINKING */
 #locked-word {
-    font-size: 4rem;
-    font-weight: 800;
-    font-style: italic;
-    text-transform: uppercase;
-    line-height: 1;
-    word-break: break-all;
+    font-size: 8rem; /* Large by default */
+    font-weight: 800; font-style: italic;
+    text-transform: uppercase; line-height: 0.9;
+    color: #fff;
+    /* This ensures the word shrinks if it's too long */
+    display: inline-block;
+    max-width: 50vw; 
+    overflow-wrap: break-word;
 }
 
-/* 8. HISTORY */
-#word-history {
-    margin-top: 50px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    color: #444;
-    font-size: 0.7rem;
+/* 7. MOBILE AUTO-SCALING */
+@media (max-width: 800px) {
+    body {
+        /* This shrinks the whole layout proportionally so things don't overlap */
+        transform: scale(0.7);
+        transform-origin: top left;
+        width: 142%; 
+        height: 142%;
+    }
+    #central-ui {
+        left: 240px; /* Nudge left on small screens */
+    }
+}
+
+@media (max-width: 500px) {
+    body {
+        transform: scale(0.5);
+        width: 200%;
+        height: 200%;
+    }
 }
 
 
