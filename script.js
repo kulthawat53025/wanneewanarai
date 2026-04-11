@@ -7,46 +7,44 @@ document.addEventListener('DOMContentLoaded', () => {
     const visualSquare = document.getElementById('visual-square');
     const wordHistory = document.getElementById('word-history');
 
-    // 1. Setup Date Key (This makes every day unique)
+    // 1. Get Today's Date (e.g., "2026-04-12")
     const now = new Date();
     const todayKey = now.toISOString().split('T')[0];
 
-    // 2. Initialize Date Display
+    // 2. Set Header Date
     const options = { weekday: 'long', month: 'long', day: 'numeric' };
     dateDisplay.innerText = now.toLocaleDateString('en-US', options);
 
-    // 3. Load Persistent Data
+    // 3. Load Data from Browser Storage
     let savedData = JSON.parse(localStorage.getItem('habitData') || '{}');
 
-    // 4. Create Calendar (31 Days x 12 Months)
+    // 4. Build the Calendar Grid
     function buildCalendar() {
-        calendarContainer.innerHTML = ""; // Clear existing
+        calendarContainer.innerHTML = "";
         for (let day = 1; day <= 31; day++) {
             for (let month = 0; month < 12; month++) {
                 const square = document.createElement('div');
                 square.className = 'day-square';
                 
-                // Create actual date object for 2026
                 const date = new Date(2026, month, day);
                 
-                // Only show square if it's a real date (e.g., skips Feb 30th)
                 if (date.getMonth() === month) {
                     const key = date.toISOString().split('T')[0];
+                    // If we have a color saved for this date, show it
                     if (savedData[key]) {
                         square.style.backgroundColor = savedData[key].color;
                     }
                 } else {
-                    square.style.opacity = '0'; // Invisible spacer
+                    square.style.opacity = '0'; // Space for invalid dates
                 }
                 calendarContainer.appendChild(square);
             }
         }
     }
 
-    // 5. Load Word History (Bottom of page)
+    // 5. Build Word History
     function loadHistory() {
         wordHistory.innerHTML = "";
-        // Sort keys so history stays in order
         Object.keys(savedData).sort().forEach(key => {
             if(savedData[key].word) {
                 const span = document.createElement('span');
@@ -56,7 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 6. Color Picker Interaction
+    // 6. Select Color Interaction
     let selectedColor = '#1a1a1a';
     colorPicker.addEventListener('input', (e) => {
         selectedColor = e.target.value;
@@ -64,20 +62,22 @@ document.addEventListener('DOMContentLoaded', () => {
         visualSquare.style.border = 'none';
     });
 
-    // 7. Save Logic
+    // 7. Save and Lock for Today
     confirmBtn.addEventListener('click', () => {
         const word = wordInput.value.trim();
-        if (!word) return alert("Please enter a word for today.");
+        if (!word) return alert("Enter a word to lock in your day.");
 
         savedData[todayKey] = { word: word, color: selectedColor };
         localStorage.setItem('habitData', JSON.stringify(savedData));
-        location.reload(); // Refresh to lock state
+        location.reload(); // Refresh to lock the view
     });
 
-    // 8. UI Switching Logic
+    // 8. Decide which UI to show
     if (savedData[todayKey]) {
+        // Today is already done - show locked view
         showLockedView(savedData[todayKey].word, savedData[todayKey].color);
     } else {
+        // New day - show selection view
         showLogView();
     }
 
@@ -99,37 +99,14 @@ document.addEventListener('DOMContentLoaded', () => {
         lockedSquare.style.backgroundColor = color;
         lockedHex.innerText = color;
 
-        // Dynamic Font Scaling for Thai/English
+        // Auto-Scale Font Size
         let len = word.length;
-        if (len <= 4) {
-            lockedWord.style.fontSize = "10rem";
-        } else if (len <= 7) {
-            lockedWord.style.fontSize = "7.5rem";
-        } else if (len <= 12) {
-            lockedWord.style.fontSize = "4.5rem";
-        } else {
-            lockedWord.style.fontSize = "3rem";
-        }
-
-        // Add "Edit Today" Button
-        if (!document.getElementById('edit-today-btn')) {
-            const editBtn = document.createElement('button');
-            editBtn.id = 'edit-today-btn';
-            editBtn.innerText = "EDIT TODAY";
-            editBtn.style.cssText = "margin-top:20px; background:none; border:1px solid #444; color:#888; padding:10px; border-radius:8px; cursor:pointer; font-size:0.7rem; font-weight:bold; width: 100px;";
-            
-            editBtn.onclick = () => {
-                if(confirm("Change today's color and word?")) {
-                    delete savedData[todayKey];
-                    localStorage.setItem('habitData', JSON.stringify(savedData));
-                    location.reload();
-                }
-            };
-            lockedView.appendChild(editBtn);
-        }
+        if (len <= 4) lockedWord.style.fontSize = "10rem";
+        else if (len <= 7) lockedWord.style.fontSize = "7.5rem";
+        else if (len <= 12) lockedWord.style.fontSize = "4.5rem";
+        else lockedWord.style.fontSize = "3rem";
     }
 
-    // Initialize the calendar and history
     buildCalendar();
     loadHistory();
 });
