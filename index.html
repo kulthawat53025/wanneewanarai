@@ -1,55 +1,104 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>wanneewanarai</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#161513">
+  <title>wanneewanarai</title>
+  <meta name="description" content="One colour and one word a day. The year fills in as you go.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='11' height='11' rx='3' fill='%23e4572e'/%3E%3Crect x='18' y='3' width='11' height='11' rx='3' fill='%23f3a712'/%3E%3Crect x='3' y='18' width='11' height='11' rx='3' fill='%232e86ab'/%3E%3Crect x='18' y='18' width='11' height='11' rx='3' fill='%23efe9de'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="page">
+    <header class="top">
+      <span class="brand">wanneewanarai</span>
+      <span class="today-date" id="todayDate"></span>
+    </header>
 
-    <div id="header-container">
-        <h1 id="year-text">2026</h1>
-        <div id="date-display"></div>
-    </div>
-
-    <div id="calendar-wrapper">
-        <div id="month-labels">
-            <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span>
-            <span>May</span><span>Jun</span><span>Jul</span><span>Aug</span>
-            <span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
-        </div>
-        <div id="calendar-container"></div>
-    </div>
-
-    <div id="central-ui">
-        <div id="log-view">
-            <h3 class="ui-title">Select your today's color</h3>
-            <div id="swatch-container">
-                <input type="color" id="hiddenColorPicker" value="#1a1a1a">
-                <div id="visual-square"></div>
-            </div>
-            <div class="input-group">
-                <input type="text" id="wordInput" placeholder="Word of the day..." maxlength="15" autocomplete="off">
-                <button id="confirmBtn">Confirm & Lock</button>
-            </div>
+    <main class="layout">
+      <section class="year" aria-labelledby="yearTitle">
+        <div class="year-head">
+          <div class="year-row">
+            <h1 id="yearTitle">2026</h1>
+            <button type="button" class="icon-btn" id="prevYear" aria-label="Previous year">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="icon-btn" id="nextYear" aria-label="Next year">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+          <p class="year-meta" id="yearMeta"></p>
         </div>
 
-        <div id="locked-view" style="display: none;">
-            <h3 class="ui-title">Today's Color</h3>
-            <div id="locked-square"></div>
-            <div id="locked-hex">#000000</div>
-            
-            <div class="locked-text-content">
-                <h3 class="ui-title" style="margin-top: 20px;">Today's Word</h3>
-                <div id="locked-word">WORD</div>
-            </div>
+        <div class="grid-wrap">
+          <div class="months" aria-hidden="true">
+            <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span>
+            <span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+          </div>
+          <div class="days" aria-hidden="true" id="dayAxis"></div>
+          <div class="grid" id="grid" role="grid" aria-label="Days of the year"></div>
         </div>
-    </div>
+      </section>
 
-    <div id="word-history"></div>
+      <aside class="side">
+        <section class="card today" aria-labelledby="todayTitle">
+          <h2 class="card-title" id="todayTitle">Today</h2>
 
-    <script src="script.js"></script>
+          <form id="logView" class="log" autocomplete="off" hidden>
+            <label class="chip chip-pick" id="pickChip">
+              <input type="color" id="colorInput" value="#3a6ea5" aria-label="Today’s colour">
+              <span class="chip-face" id="pickFace">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/></svg>
+                <span>Choose today’s colour</span>
+              </span>
+              <span class="chip-label"><span id="pickHex">No colour yet</span></span>
+            </label>
+
+            <label class="field-label" for="wordInput">Word of the day</label>
+            <input type="text" id="wordInput" class="field" maxlength="15" placeholder="One word" enterkeyhint="done">
+            <p class="hint" id="hint">One colour and one word a day. Once locked, it stays</p>
+            <button type="submit" class="btn-primary" id="lockBtn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              Lock today
+            </button>
+          </form>
+
+          <div id="lockedView" class="locked" hidden>
+            <div class="chip chip-locked">
+              <span class="chip-face" id="lockedFace"></span>
+              <span class="chip-label">
+                <span class="chip-word" id="lockedWord"></span>
+                <span class="chip-meta" id="lockedMeta"></span>
+              </span>
+            </div>
+            <p class="hint">Come back tomorrow for a new square</p>
+          </div>
+        </section>
+
+        <section class="card words" aria-labelledby="wordsTitle">
+          <div class="words-head">
+            <h2 class="card-title" id="wordsTitle">Words</h2>
+            <span class="count" id="wordCount"></span>
+          </div>
+          <ol class="word-list" id="wordList"></ol>
+          <p class="empty" id="wordsEmpty" hidden>No words for this year yet</p>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <div class="tip" id="tip" role="tooltip" hidden>
+    <span class="tip-swatch" id="tipSwatch"></span>
+    <span class="tip-body">
+      <span class="tip-word" id="tipWord"></span>
+      <span class="tip-meta" id="tipMeta"></span>
+    </span>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
