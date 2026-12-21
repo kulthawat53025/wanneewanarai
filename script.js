@@ -229,6 +229,129 @@
     $("lockedMeta").textContent = `${fmtShort(todayKey)} · ${hexOf(e.color)}`;
   }
 
+  /* ---------- on this day: the same date a month ago and in earlier years ---------- */
+  function showOnThisDay() {
+    const y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
+    const items = [];
+    const monthAgo = new Date(y, m - 1, d);
+    if (monthAgo.getDate() === d) items.push([keyOf(monthAgo.getFullYear(), monthAgo.getMonth(), d), "A month ago"]);
+    yearsWithData().filter((yy) => yy < y).forEach((yy) => {
+      const n = y - yy;
+      items.push([keyOf(yy, m, d), n === 1 ? "A year ago" : `${n} years ago`]);
+    });
+    const list = $("otdList");
+    list.textContent = "";
+    items.filter(([k]) => data[k] && data[k].color).forEach(([k, ago]) => {
+      const e = data[k];
+      const li = document.createElement("li");
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "otd-item";
+      const sw = document.createElement("span");
+      sw.className = "otd-sw";
+      sw.style.background = e.color;
+      const t = document.createElement("span");
+      t.className = "otd-text";
+      const w = document.createElement("span");
+      w.className = "otd-word";
+      w.textContent = e.word || hexOf(e.color);
+      const meta = document.createElement("span");
+      meta.className = "otd-meta";
+      meta.textContent = `${ago} · ${fmtShort(k)}`;
+      t.append(w, meta);
+      b.append(sw, t);
+      b.setAttribute("aria-label", `${ago}, ${fmtShort(k)}: ${e.word || ""} ${hexOf(e.color)}. Open that year`);
+      b.addEventListener("click", () => {
+        viewYear = +k.slice(0, 4);
+        renderYear();
+        const cell = grid.querySelector(`[data-k="${k}"]`);
+        if (cell) { cell.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => showTip(cell), 450); }
+      });
+      li.appendChild(b);
+      list.appendChild(li);
+    });
+    $("otd").hidden = list.children.length === 0;
+  }
+
+  /* ---------- poster: the viewed year as a 1080 x 1920 image, sized for a phone story ---------- */
+  const POSTER = { bg: "#161513", empty: "#262421", future: "#1c1a18", fg: "#efe9de", fg2: "#aaa398", muted: "#8a847a" };
+  async function drawPoster(year) {
+    const W = 1080, H = 1920, PAD = 96, S = 38, G = 8;
+    try { await Promise.all(["500 180px Anuphan", "500 34px Anuphan", "400 24px 'IBM Plex Mono'"].map((f) => document.fonts.load(f))); } catch (e) { /* draw with fallbacks */ }
+    const c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    const g = c.getContext("2d");
+    const sans = "Anuphan, system-ui, sans-serif", mono = "'IBM Plex Mono', ui-monospace, monospace";
+    g.fillStyle = POSTER.bg;
+    g.fillRect(0, 0, W, H);
+
+    let n = 0;
+    for (let m = 0; m < 12; m++) for (let d = 1; d <= 31; d++) {
+      const e = data[keyOf(year, m, d)];
+      if (e && e.color && new Date(year, m, d).getMonth() === m) n++;
+    }
+
+    g.textBaseline = "alphabetic";
+    g.fillStyle = POSTER.fg2;
+    g.font = `500 34px ${sans}`;
+    g.fillText("#wanneewanarai", PAD, 140);
+    g.fillStyle = POSTER.fg;
+    g.font = `500 180px ${sans}`;
+    g.fillText(String(year), PAD - 8, 320);
+    g.fillStyle = POSTER.muted;
+    g.font = `400 26px ${mono}`;
+    g.textAlign = "right";
+    g.fillText(`${n} / ${daysIn(year)} days`, W - PAD, 320);
+
+    const gridW = 12 * (S + G) - G;
+    const x0 = Math.round((W - gridW) / 2) + 16, y0 = 412;
+    g.font = `400 20px ${mono}`;
+    g.textAlign = "center";
+    MONTHS.forEach((mm, i) => g.fillText(mm, x0 + i * (S + G) + S / 2, y0 - 20));
+    g.textAlign = "right";
+    for (let d = 1; d <= 31; d++) if (d === 1 || d % 5 === 0) g.fillText(String(d), x0 - 16, y0 + (d - 1) * (S + G) + S / 2 + 7);
+
+    for (let m = 0; m < 12; m++) for (let d = 1; d <= 31; d++) {
+      if (new Date(year, m, d).getMonth() !== m) continue;
+      const k = keyOf(year, m, d), e = data[k];
+      g.fillStyle = e && e.color ? e.color : k > todayKey ? POSTER.future : POSTER.empty;
+      const x = x0 + m * (S + G), y = y0 + (d - 1) * (S + G);
+      if (g.roundRect) { g.beginPath(); g.roundRect(x, y, S, S, 7); g.fill(); } else g.fillRect(x, y, S, S);
+    }
+    return c;
+  }
+
+  $("posterBtn").addEventListener("click", async () => {
+    const btn = $("posterBtn"), label = $("posterLabel"), year = viewYear;
+    btn.disabled = true;
+    label.textContent = "Making…";
+    try {
+      const c = await drawPoster(year);
+      const blob = await new Promise((res) => c.toBlob(res, "image/png"));
+      if (!blob) throw new Error("no image");
+      const name = `wanneewanarai-${year}.png`;
+      const file = typeof File === "function" ? new File([blob], name, { type: "image/png" }) : null;
+      // phones: open the share sheet (save to photos, post a story); desktops: download the file
+      if (file && navigator.canShare && navigator.canShare({ files: [file] }) && matchMedia("(pointer: coarse)").matches) {
+        try { await navigator.share({ files: [file] }); } catch (e) { if (e && e.name !== "AbortError") download(blob, name); }
+      } else download(blob, name);
+      label.textContent = "Saved";
+    } catch (e) {
+      label.textContent = "Could not save";
+    }
+    btn.disabled = false;
+    setTimeout(() => { label.textContent = "Save image"; }, 1800);
+  });
+  function download(blob, name) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+
   // used by profile.js to sync with the shared account
   window.WN = Object.assign(window.WN || {}, {
     days: () => data,
@@ -240,11 +363,12 @@
         const l = data[k];
         if (!l || l.color !== r.color || l.word !== r.word) { data[k] = { word: r.word || "", color: r.color }; changed = true; }
       });
-      if (changed) { save(data); showToday(); renderYear(); }
+      if (changed) { save(data); showToday(); showOnThisDay(); renderYear(); }
       return changed;
     },
   });
 
   showToday();
+  showOnThisDay();
   renderYear();
 })();
