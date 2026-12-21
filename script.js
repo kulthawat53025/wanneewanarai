@@ -28,8 +28,8 @@
   $("todayDate").textContent = fmtLong(now.getFullYear(), now.getMonth(), now.getDate());
 
   // years that can be browsed: from the earliest saved entry up to this year
-  const savedYears = Object.keys(data).map((k) => +k.slice(0, 4)).filter((y) => y > 1900);
-  const firstYear = Math.min(thisYear, ...savedYears);
+  const yearsWithData = () => [...new Set(Object.keys(data).map((k) => +k.slice(0, 4)).filter((y) => y > 1900))].sort((a, b) => b - a);
+  const firstYear = () => Math.min(thisYear, ...yearsWithData());
   let viewYear = thisYear;
 
   /* ---------- the year grid ---------- */
@@ -45,7 +45,7 @@
 
   function renderYear() {
     $("yearTitle").textContent = viewYear;
-    $("prevYear").disabled = viewYear <= firstYear;
+    $("prevYear").disabled = viewYear <= firstYear();
     $("nextYear").disabled = viewYear >= thisYear;
     grid.textContent = "";
     let filled = 0;
@@ -83,9 +83,45 @@
       meta.append(left > 0 ? ` · ${left} ${left === 1 ? "day" : "days"} left in ${thisYear}` : ` · last day of ${thisYear}`);
     }
     renderWords();
+    renderArchive();
   }
 
-  $("prevYear").addEventListener("click", () => { if (viewYear > firstYear) { viewYear--; renderYear(); } });
+  /* ---------- archive: one small card per past year that has colours ---------- */
+  function renderArchive() {
+    const past = yearsWithData().filter((y) => y < thisYear);
+    const box = $("archive");
+    box.hidden = past.length === 0;
+    const list = $("archiveList");
+    list.textContent = "";
+    past.forEach((y) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "arc" + (y === viewYear ? " on" : "");
+      const c = document.createElement("canvas");
+      const S = 4, G = 1;
+      c.width = 12 * (S + G) - G; c.height = 31 * (S + G) - G;
+      const g = c.getContext("2d");
+      let n = 0;
+      for (let m = 0; m < 12; m++) for (let d = 1; d <= 31; d++) {
+        if (new Date(y, m, d).getMonth() !== m) continue;
+        const e = data[keyOf(y, m, d)];
+        g.fillStyle = e && e.color ? e.color : "#262421";
+        if (e && e.color) n++;
+        g.fillRect(m * (S + G), (d - 1) * (S + G), S, S);
+      }
+      const t = document.createElement("span");
+      t.className = "arc-text";
+      const yy = document.createElement("b"); yy.textContent = y;
+      const nn = document.createElement("span"); nn.textContent = `${n} ${n === 1 ? "day" : "days"}`;
+      t.append(yy, nn);
+      b.append(c, t);
+      b.setAttribute("aria-label", `Open ${y}, ${n} days`);
+      b.addEventListener("click", () => { viewYear = y; renderYear(); $("yearTitle").scrollIntoView({ behavior: "smooth", block: "start" }); });
+      list.appendChild(b);
+    });
+  }
+
+  $("prevYear").addEventListener("click", () => { if (viewYear > firstYear()) { viewYear--; renderYear(); } });
   $("nextYear").addEventListener("click", () => { if (viewYear < thisYear) { viewYear++; renderYear(); } });
 
   /* ---------- words of the viewed year, in date order ---------- */
@@ -172,6 +208,7 @@
     showToday();
     if (viewYear !== thisYear) viewYear = thisYear;
     renderYear();
+    if (window.WN && WN.onLock) WN.onLock();
   });
   function warn(msg, el) {
     hint.textContent = msg;
@@ -191,6 +228,22 @@
     w.className = "chip-word" + (len <= 5 ? " s" : len > 10 ? " l" : "");
     $("lockedMeta").textContent = `${fmtShort(todayKey)} · ${hexOf(e.color)}`;
   }
+
+  // used by profile.js to sync with the shared account
+  window.WN = Object.assign(window.WN || {}, {
+    days: () => data,
+    merge(remote) {
+      let changed = false;
+      Object.keys(remote || {}).forEach((k) => {
+        const r = remote[k];
+        if (!r || !r.color) return;
+        const l = data[k];
+        if (!l || l.color !== r.color || l.word !== r.word) { data[k] = { word: r.word || "", color: r.color }; changed = true; }
+      });
+      if (changed) { save(data); showToday(); renderYear(); }
+      return changed;
+    },
+  });
 
   showToday();
   renderYear();

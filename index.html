@@ -15,8 +15,14 @@
 <body>
   <div class="page">
     <header class="top">
-      <span class="brand">wanneewanarai</span>
-      <span class="today-date" id="todayDate"></span>
+      <span class="brand">#wanneewanarai</span>
+      <div class="top-right">
+        <span class="today-date" id="todayDate"></span>
+        <button type="button" class="me" id="meBtn" hidden aria-haspopup="dialog">
+          <span class="me-av" id="meAv"></span>
+          <span class="me-name" id="meName">Sign in</span>
+        </button>
+      </div>
     </header>
 
     <main class="layout">
@@ -89,7 +95,57 @@
         </section>
       </aside>
     </main>
+
+    <section class="archive" id="archive" aria-labelledby="archiveTitle" hidden>
+      <h2 class="section-title" id="archiveTitle">Archive</h2>
+      <div class="archive-list" id="archiveList"></div>
+    </section>
   </div>
+
+  <dialog class="sheet" id="profileDlg" aria-labelledby="dlgTitle">
+    <button type="button" class="icon-btn sheet-x" id="dlgClose" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+
+    <div id="dlgOut">
+      <h2 class="sheet-title" id="dlgTitle">Profile</h2>
+      <p class="sheet-sub">One account for wanneewanarai, NeuroSob and LubDub. Your days sync between devices</p>
+      <div class="seg" role="tablist">
+        <button type="button" role="tab" class="on" id="tabNew" aria-selected="true">New profile</button>
+        <button type="button" role="tab" id="tabCode" aria-selected="false">I have a code</button>
+      </div>
+
+      <form id="newForm" class="sheet-form" autocomplete="off">
+        <label class="field-label" for="newName">Name</label>
+        <input class="field" id="newName" maxlength="24" placeholder="Shown on your profile">
+        <span class="field-label">Picture</span>
+        <div class="av-grid" id="avGrid" role="radiogroup" aria-label="Picture"></div>
+        <p class="hint" id="newHint"></p>
+        <button type="submit" class="btn-primary">Create profile</button>
+      </form>
+
+      <form id="codeForm" class="sheet-form" autocomplete="off" hidden>
+        <label class="field-label" for="codeInput">User code</label>
+        <input class="field mono" id="codeInput" placeholder="xxxx-xxxx-xxxx-xxxx-xxxx-xxxx-xxxx-xxxx" spellcheck="false" autocapitalize="off">
+        <p class="hint" id="codeHint">The code from NeuroSob or LubDub works here (รหัสผู้ใช้ของฉัน, under the leaderboard)</p>
+        <button type="submit" class="btn-primary">Sign in</button>
+      </form>
+    </div>
+
+    <div id="dlgIn" hidden>
+      <div class="who">
+        <span class="me-av lg" id="whoAv"></span>
+        <span class="who-text"><b id="whoName"></b><span id="whoSync"></span></span>
+      </div>
+      <span class="field-label">Your code</span>
+      <div class="code-row">
+        <code class="code" id="whoCode"></code>
+        <button type="button" class="btn-quiet" id="copyCode">Copy</button>
+      </div>
+      <p class="hint">Use it to sign in on another device. Anyone with this code can open your account</p>
+      <button type="button" class="btn-quiet wide" id="signOut">Sign out on this device</button>
+    </div>
+  </dialog>
 
   <div class="tip" id="tip" role="tooltip" hidden>
     <span class="tip-swatch" id="tipSwatch"></span>
@@ -100,5 +156,7 @@
   </div>
 
   <script src="script.js"></script>
+  <script src="avatars.js"></script>
+  <script src="profile.js"></script>
 </body>
 </html>
