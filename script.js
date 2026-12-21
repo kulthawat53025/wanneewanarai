@@ -1,112 +1,197 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const calendarContainer = document.getElementById('calendar-container');
-    const dateDisplay = document.getElementById('date-display');
-    const wordInput = document.getElementById('wordInput');
-    const confirmBtn = document.getElementById('confirmBtn');
-    const colorPicker = document.getElementById('hiddenColorPicker');
-    const visualSquare = document.getElementById('visual-square');
-    const wordHistory = document.getElementById('word-history');
+/* wanneewanarai: one colour and one word a day, kept in this browser (localStorage "habitData").
+   Data shape is unchanged from the first version: { "YYYY-MM-DD": { word, color } }. */
+(function () {
+  const STORE = "habitData";
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const $ = (id) => document.getElementById(id);
 
-    // 1. Get Today's Date (e.g., "2026-04-12")
-    const now = new Date();
-    const todayKey = now.toISOString().split('T')[0];
+  // Dates are keyed by the local calendar day, so a colour saved at 6 am in Bangkok lands on today, not yesterday.
+  const pad = (n) => String(n).padStart(2, "0");
+  const keyOf = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
+  const now = new Date();
+  const todayKey = keyOf(now.getFullYear(), now.getMonth(), now.getDate());
+  const thisYear = now.getFullYear();
 
-    // 2. Set Header Date
-    const options = { weekday: 'long', month: 'long', day: 'numeric' };
-    dateDisplay.innerText = now.toLocaleDateString('en-US', options);
+  function load() {
+    try { const o = JSON.parse(localStorage.getItem(STORE) || "{}"); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; }
+  }
+  function save(data) {
+    try { localStorage.setItem(STORE, JSON.stringify(data)); return true; } catch (e) { return false; }
+  }
+  let data = load();
 
-    // 3. Load Data from Browser Storage
-    let savedData = JSON.parse(localStorage.getItem('habitData') || '{}');
+  const fmtLong = (y, m, d) => new Date(y, m, d).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+  const fmtShort = (k) => { const [y, m, d] = k.split("-").map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
+  const hexOf = (c) => String(c || "").toUpperCase();
+  const daysIn = (y) => ((y % 4 === 0 && y % 100 !== 0) || y % 400 === 0 ? 366 : 365);
 
-    // 4. Build the Calendar Grid
-    function buildCalendar() {
-        calendarContainer.innerHTML = "";
-        for (let day = 1; day <= 31; day++) {
-            for (let month = 0; month < 12; month++) {
-                const square = document.createElement('div');
-                square.className = 'day-square';
-                
-                const date = new Date(2026, month, day);
-                
-                if (date.getMonth() === month) {
-                    const key = date.toISOString().split('T')[0];
-                    // If we have a color saved for this date, show it
-                    if (savedData[key]) {
-                        square.style.backgroundColor = savedData[key].color;
-                    }
-                } else {
-                    square.style.opacity = '0'; // Space for invalid dates
-                }
-                calendarContainer.appendChild(square);
-            }
+  $("todayDate").textContent = fmtLong(now.getFullYear(), now.getMonth(), now.getDate());
+
+  // years that can be browsed: from the earliest saved entry up to this year
+  const savedYears = Object.keys(data).map((k) => +k.slice(0, 4)).filter((y) => y > 1900);
+  const firstYear = Math.min(thisYear, ...savedYears);
+  let viewYear = thisYear;
+
+  /* ---------- the year grid ---------- */
+  const grid = $("grid");
+  {
+    const ax = $("dayAxis");
+    for (let d = 1; d <= 31; d++) {
+      const s = document.createElement("span");
+      s.textContent = d === 1 || d % 5 === 0 ? d : "";
+      ax.appendChild(s);
+    }
+  }
+
+  function renderYear() {
+    $("yearTitle").textContent = viewYear;
+    $("prevYear").disabled = viewYear <= firstYear;
+    $("nextYear").disabled = viewYear >= thisYear;
+    grid.textContent = "";
+    let filled = 0;
+    // column flow: month by month, 31 rows each, so the grid reads like the first version
+    for (let m = 0; m < 12; m++) {
+      for (let d = 1; d <= 31; d++) {
+        const dt = new Date(viewYear, m, d);
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = "cell";
+        if (dt.getMonth() !== m) { cell.classList.add("none"); cell.tabIndex = -1; cell.setAttribute("aria-hidden", "true"); grid.appendChild(cell); continue; }
+        const k = keyOf(viewYear, m, d), e = data[k];
+        cell.dataset.k = k;
+        if (k === todayKey) cell.classList.add("today");
+        if (e && e.color) {
+          filled++;
+          cell.classList.add("has");
+          cell.style.background = e.color;
+          cell.setAttribute("aria-label", `${fmtShort(k)}: ${e.word || ""} ${hexOf(e.color)}`);
+        } else {
+          if (k > todayKey) cell.classList.add("future");
+          cell.tabIndex = -1;
+          cell.setAttribute("aria-label", fmtShort(k));
         }
+        grid.appendChild(cell);
+      }
     }
-
-    // 5. Build Word History
-    function loadHistory() {
-        wordHistory.innerHTML = "";
-        Object.keys(savedData).sort().forEach(key => {
-            if(savedData[key].word) {
-                const span = document.createElement('span');
-                span.innerText = savedData[key].word + " • ";
-                wordHistory.appendChild(span);
-            }
-        });
+    const meta = $("yearMeta");
+    meta.textContent = "";
+    const b = document.createElement("b");
+    b.textContent = filled;
+    meta.append(b, ` of ${daysIn(viewYear)} days have a colour`);
+    if (viewYear === thisYear) {
+      const end = new Date(thisYear, 11, 31), left = Math.round((end - new Date(thisYear, now.getMonth(), now.getDate())) / 864e5);
+      meta.append(left > 0 ? ` · ${left} ${left === 1 ? "day" : "days"} left in ${thisYear}` : ` · last day of ${thisYear}`);
     }
+    renderWords();
+  }
 
-    // 6. Select Color Interaction
-    let selectedColor = '#1a1a1a';
-    colorPicker.addEventListener('input', (e) => {
-        selectedColor = e.target.value;
-        visualSquare.style.backgroundColor = selectedColor;
-        visualSquare.style.border = 'none';
+  $("prevYear").addEventListener("click", () => { if (viewYear > firstYear) { viewYear--; renderYear(); } });
+  $("nextYear").addEventListener("click", () => { if (viewYear < thisYear) { viewYear++; renderYear(); } });
+
+  /* ---------- words of the viewed year, in date order ---------- */
+  function renderWords() {
+    const list = $("wordList");
+    list.textContent = "";
+    const keys = Object.keys(data).filter((k) => k.startsWith(viewYear + "-") && data[k] && data[k].word).sort();
+    keys.forEach((k) => {
+      const li = document.createElement("li");
+      const dot = document.createElement("i");
+      dot.style.background = data[k].color;
+      li.title = `${fmtShort(k)} · ${hexOf(data[k].color)}`;
+      li.append(dot, data[k].word);
+      list.appendChild(li);
     });
+    $("wordCount").textContent = keys.length ? keys.length : "";
+    $("wordsEmpty").hidden = keys.length > 0;
+    list.hidden = keys.length === 0;
+  }
 
-    // 7. Save and Lock for Today
-    confirmBtn.addEventListener('click', () => {
-        const word = wordInput.value.trim();
-        if (!word) return alert("Enter a word to lock in your day.");
+  /* ---------- day tooltip (hover on desktop, tap on touch) ---------- */
+  const tip = $("tip");
+  let tipCell = null;
+  function showTip(cell) {
+    const e = data[cell.dataset.k];
+    if (!e) return hideTip();
+    if (tipCell) tipCell.classList.remove("on");
+    tipCell = cell;
+    cell.classList.add("on");
+    $("tipSwatch").style.background = e.color;
+    $("tipWord").textContent = e.word || "";
+    $("tipMeta").textContent = `${fmtShort(cell.dataset.k)} · ${hexOf(e.color)}`;
+    tip.hidden = false;
+    const r = cell.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    let x = r.left + r.width / 2 - w / 2, y = r.top - h - 10;
+    if (y < 8) y = r.bottom + 10;
+    x = Math.max(8, Math.min(x, window.innerWidth - w - 8));
+    tip.style.left = x + "px";
+    tip.style.top = y + "px";
+    requestAnimationFrame(() => tip.classList.add("show"));
+  }
+  function hideTip() {
+    tip.classList.remove("show");
+    tip.hidden = true;
+    if (tipCell) tipCell.classList.remove("on");
+    tipCell = null;
+  }
+  grid.addEventListener("pointerover", (ev) => { const c = ev.target.closest(".cell.has"); if (c && ev.pointerType === "mouse") showTip(c); });
+  grid.addEventListener("pointerout", (ev) => { if (ev.pointerType === "mouse" && ev.target.closest(".cell.has")) hideTip(); });
+  // a mouse already sees the tooltip on hover, so a click keeps it; a tap toggles it
+  let lastPointer = "mouse";
+  grid.addEventListener("pointerdown", (ev) => { lastPointer = ev.pointerType; });
+  grid.addEventListener("click", (ev) => {
+    const c = ev.target.closest(".cell.has");
+    if (!c) return;
+    if (tipCell === c && lastPointer !== "mouse") hideTip(); else showTip(c);
+  });
+  grid.addEventListener("focusin", (ev) => { const c = ev.target.closest(".cell.has"); if (c && c.matches(":focus-visible")) showTip(c); });
+  grid.addEventListener("focusout", hideTip);
+  document.addEventListener("pointerdown", (ev) => { if (tipCell && !ev.target.closest(".cell")) hideTip(); });
+  window.addEventListener("scroll", () => { if (tipCell) hideTip(); }, { passive: true });
 
-        savedData[todayKey] = { word: word, color: selectedColor };
-        localStorage.setItem('habitData', JSON.stringify(savedData));
-        location.reload(); // Refresh to lock the view
-    });
+  /* ---------- today: pick, then lock ---------- */
+  const colorInput = $("colorInput"), wordInput = $("wordInput"), hint = $("hint");
+  const HINT = hint.textContent;
+  let picked = null;
 
-    // 8. Decide which UI to show
-    if (savedData[todayKey]) {
-        // Today is already done - show locked view
-        showLockedView(savedData[todayKey].word, savedData[todayKey].color);
-    } else {
-        // New day - show selection view
-        showLogView();
-    }
+  colorInput.addEventListener("input", () => {
+    picked = colorInput.value;
+    $("pickChip").classList.add("picked");
+    $("pickFace").style.setProperty("--chip", picked);
+    $("pickHex").textContent = hexOf(picked);
+    if (hint.classList.contains("bad")) { hint.classList.remove("bad"); hint.textContent = HINT; }
+  });
+  wordInput.addEventListener("input", () => { if (hint.classList.contains("bad")) { hint.classList.remove("bad"); hint.textContent = HINT; } });
 
-    function showLogView() {
-        document.getElementById('log-view').style.display = 'flex';
-        document.getElementById('locked-view').style.display = 'none';
-    }
+  $("logView").addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const word = wordInput.value.trim();
+    if (!picked) return warn("Choose a colour first", null);
+    if (!word) return warn("Add a word first", wordInput);
+    data[todayKey] = { word, color: picked };
+    if (!save(data)) { delete data[todayKey]; return warn("This browser would not save it. Private mode may block storage", null); }
+    showToday();
+    if (viewYear !== thisYear) viewYear = thisYear;
+    renderYear();
+  });
+  function warn(msg, el) {
+    hint.textContent = msg;
+    hint.classList.add("bad");
+    if (el) el.focus();
+  }
 
-    function showLockedView(word, color) {
-        const logView = document.getElementById('log-view');
-        const lockedView = document.getElementById('locked-view');
-        const lockedWord = document.getElementById('locked-word');
-        const lockedSquare = document.getElementById('locked-square');
-        const lockedHex = document.getElementById('locked-hex');
+  function showToday() {
+    const e = data[todayKey];
+    $("logView").hidden = !!e;
+    $("lockedView").hidden = !e;
+    if (!e) return;
+    $("lockedFace").style.setProperty("--chip", e.color);
+    const w = $("lockedWord");
+    w.textContent = e.word;
+    const len = [...e.word].length;
+    w.className = "chip-word" + (len <= 5 ? " s" : len > 10 ? " l" : "");
+    $("lockedMeta").textContent = `${fmtShort(todayKey)} · ${hexOf(e.color)}`;
+  }
 
-        logView.style.display = 'none';
-        lockedView.style.display = 'flex';
-        lockedWord.innerText = word;
-        lockedSquare.style.backgroundColor = color;
-        lockedHex.innerText = color;
-
-        // Auto-Scale Font Size
-        let len = word.length;
-        if (len <= 4) lockedWord.style.fontSize = "10rem";
-        else if (len <= 7) lockedWord.style.fontSize = "7.5rem";
-        else if (len <= 12) lockedWord.style.fontSize = "4.5rem";
-        else lockedWord.style.fontSize = "3rem";
-    }
-
-    buildCalendar();
-    loadHistory();
-});
+  showToday();
+  renderYear();
+})();

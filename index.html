@@ -1,263 +1,104 @@
 <!DOCTYPE html>
-<html lang="th" data-bs-theme="light">
+<html lang="th">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Phufah Kulthawat Vibulkitvorakul — Portfolio</title>
-  <link
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-    rel="stylesheet"
-    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
-    crossorigin="anonymous"
-  >
+  <meta name="theme-color" content="#161513">
+  <title>wanneewanarai</title>
+  <meta name="description" content="One colour and one word a day. The year fills in as you go.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='11' height='11' rx='3' fill='%23e4572e'/%3E%3Crect x='18' y='3' width='11' height='11' rx='3' fill='%23f3a712'/%3E%3Crect x='3' y='18' width='11' height='11' rx='3' fill='%232e86ab'/%3E%3Crect x='18' y='18' width='11' height='11' rx='3' fill='%23efe9de'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header sticky-top border-bottom">
-    <nav class="navbar navbar-expand-md" aria-label="เมนูหลัก">
-      <div class="container">
-        <a class="navbar-brand fw-semibold d-flex align-items-center gap-2" href="#home">
-          <span class="brand-dot" aria-hidden="true"></span>
-          <span>Phufah</span>
-        </a>
+  <div class="page">
+    <header class="top">
+      <span class="brand">wanneewanarai</span>
+      <span class="today-date" id="todayDate"></span>
+    </header>
 
-        <div class="d-flex align-items-center gap-2 order-md-3">
-          <button
-            id="theme-toggle"
-            class="btn btn-sm btn-outline-accent"
-            type="button"
-            aria-pressed="false"
-            aria-label="สลับโหมดสีหน้าเว็บ"
-          >
-            โหมดมืด
-          </button>
-          <button
-            class="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#mainNav"
-            aria-controls="mainNav"
-            aria-expanded="false"
-            aria-label="เปิดหรือปิดเมนูนำทาง"
-          >
-            <span class="navbar-toggler-icon"></span>
-          </button>
-        </div>
-
-        <div class="collapse navbar-collapse order-md-2" id="mainNav">
-          <ul class="navbar-nav ms-auto me-md-3 mb-2 mb-md-0">
-            <li class="nav-item">
-              <a class="nav-link" href="#home">หน้าแรก</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#about">แนะนำตัว</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#projects">กิจกรรม</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#contact">ติดต่อ</a>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </nav>
-  </header>
-
-  <main>
-    <section id="home" class="hero-section py-5">
-      <div class="container py-md-4">
-        <div class="row justify-content-center">
-          <div class="col-lg-9">
-            <article class="hero-card p-4 p-md-5 rounded-4 border">
-              <!-- แก้ไขชื่อและคำแนะนำตัวเบื้องต้นตรงนี้ -->
-              <p class="section-eyebrow mb-2">
-                นักศึกษาแพทย์ • คณะแพทยศาสตร์โรงพยาบาลรามาธิบดี
-              </p>
-              <h1 class="display-6 fw-bold mb-3">
-                Phufah Kulthawat Vibulkitvorakul
-              </h1>
-              <p class="lead mb-4">
-                INFJ . นักศึกษาแพทย์รามาธิบดี รักการนอน สนใจด้านการเงินและการลงทุน
-                กิจกรรมเพื่อส่วนรวมและการดูแลกันในหมู่เพื่อน
-                พร้อมเรียนรู้และทำงานร่วมกับผู้อื่น ไม่ชอบกินผัก
-              </p>
-              <div class="d-flex flex-wrap gap-2">
-                <a class="btn btn-accent" href="#projects">ดูกิจกรรมที่ทำ</a>
-                <a class="btn btn-outline-accent" href="#contact">ติดต่อทางอีเมล</a>
-              </div>
-            </article>
+    <main class="layout">
+      <section class="year" aria-labelledby="yearTitle">
+        <div class="year-head">
+          <div class="year-row">
+            <h1 id="yearTitle">2026</h1>
+            <button type="button" class="icon-btn" id="prevYear" aria-label="Previous year">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="icon-btn" id="nextYear" aria-label="Next year">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
           </div>
+          <p class="year-meta" id="yearMeta"></p>
         </div>
-      </div>
-    </section>
 
-    <section id="about" class="py-5">
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-lg-9">
-            <header class="mb-4">
-              <p class="section-eyebrow mb-1">About &amp; Education</p>
-              <h2 class="h3 fw-bold section-title">แนะนำตัว การศึกษา และความสนใจ</h2>
-            </header>
+        <div class="grid-wrap">
+          <div class="months" aria-hidden="true">
+            <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span>
+            <span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+          </div>
+          <div class="days" aria-hidden="true" id="dayAxis"></div>
+          <div class="grid" id="grid" role="grid" aria-label="Days of the year"></div>
+        </div>
+      </section>
 
-            <div class="row g-4">
-              <div class="col-md-6">
-                <article class="surface-card h-100 p-4 rounded-4 border">
-                  <h3 class="h5 fw-semibold mb-3">การศึกษา</h3>
-                  <!-- แก้ไขข้อมูลการศึกษาและเติมข้อความใน [ ] ตรงนี้ -->
-                  <ul class="list-unstyled mb-0 d-grid gap-3">
-                    <li class="timeline-item">
-                      <span class="badge badge-accent mb-1">ปัจจุบัน</span>
-                      <p class="fw-medium mb-1">
-                        คณะแพทยศาสตร์โรงพยาบาลรามาธิบดี มหาวิทยาลัยมหิดล
-                      </p>
-                      <p class="small text-body-secondary mb-0">
-                        [ระบุชั้นปีการศึกษา]
-                      </p>
-                    </li>
-                    <li class="timeline-item">
-                      <span class="badge text-bg-secondary mb-1">สำเร็จการศึกษา</span>
-                      <p class="fw-medium mb-1">โรงเรียนอัสสัมชัญ</p>
-                      <p class="small text-body-secondary mb-0">
-                        [ระบุปีที่สำเร็จการศึกษา]
-                      </p>
-                    </li>
-                  </ul>
-                </article>
-              </div>
+      <aside class="side">
+        <section class="card today" aria-labelledby="todayTitle">
+          <h2 class="card-title" id="todayTitle">Today</h2>
 
-              <div class="col-md-6">
-                <article class="surface-card h-100 p-4 rounded-4 border">
-                  <h3 class="h5 fw-semibold mb-3">ความสนใจ</h3>
-                  <!-- แก้ไขหรือเพิ่มรายการความสนใจตรงนี้ -->
-                  <ul class="list-unstyled d-flex flex-wrap gap-2 mb-3">
-                    <li class="interest-pill">หุ้น</li>
-                    <li class="interest-pill">แพทยศาสตรศึกษา</li>
-                    <li class="interest-pill">Peer Support</li>
-                    <li class="interest-pill">เทคโนโลยีเพื่อการทำงาน</li>
-                  </ul>
-                  <p class="small text-body-secondary mb-0">
-                    [เพิ่มคำอธิบายเพิ่มเติมเกี่ยวกับความสนใจหรือเป้าหมายการเรียนรู้]
-                  </p>
-                </article>
-              </div>
+          <form id="logView" class="log" autocomplete="off" hidden>
+            <label class="chip chip-pick" id="pickChip">
+              <input type="color" id="colorInput" value="#3a6ea5" aria-label="Today’s colour">
+              <span class="chip-face" id="pickFace">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/></svg>
+                <span>Choose today’s colour</span>
+              </span>
+              <span class="chip-label"><span id="pickHex">No colour yet</span></span>
+            </label>
+
+            <label class="field-label" for="wordInput">Word of the day</label>
+            <input type="text" id="wordInput" class="field" maxlength="15" placeholder="One word" enterkeyhint="done">
+            <p class="hint" id="hint">One colour and one word a day. Once locked, it stays</p>
+            <button type="submit" class="btn-primary" id="lockBtn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              Lock today
+            </button>
+          </form>
+
+          <div id="lockedView" class="locked" hidden>
+            <div class="chip chip-locked">
+              <span class="chip-face" id="lockedFace"></span>
+              <span class="chip-label">
+                <span class="chip-word" id="lockedWord"></span>
+                <span class="chip-meta" id="lockedMeta"></span>
+              </span>
             </div>
+            <p class="hint">Come back tomorrow for a new square</p>
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <section id="projects" class="py-5">
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-lg-9">
-            <header class="mb-4">
-              <p class="section-eyebrow mb-1">Activities &amp; Initiatives</p>
-              <h2 class="h3 fw-bold section-title">กิจกรรม</h2>
-            </header>
-
-            <!-- แก้ไขรายการกิจกรรมและเติมข้อความใน [ ] ตรงนี้ -->
-            <div class="row g-4">
-              <div class="col-md-6">
-                <article class="surface-card project-card h-100 p-4 rounded-4 border d-flex flex-column">
-                  <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-                    <span class="badge badge-accent">กิจกรรมที่ 1</span>
-                    <span class="small text-body-secondary">[ระบุช่วงเวลา/ปีการศึกษา]</span>
-                  </div>
-                  <h3 class="h5 fw-semibold mb-2">รองประธานชมรม Rama PSP</h3>
-                  <p class="mb-3">
-                    ร่วมจัดทำเนื้อหาหนังสือเล่มเล็กของโครงการ
-                  </p>
-                  <p class="small text-body-secondary mt-auto mb-0">
-                    [เพิ่มรายละเอียดเพิ่มเติมเกี่ยวกับบทบาทหรือสิ่งที่ได้เรียนรู้]
-                  </p>
-                </article>
-              </div>
-
-              <div class="col-md-6">
-                <article class="surface-card project-card h-100 p-4 rounded-4 border d-flex flex-column">
-                  <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-                    <span class="badge badge-accent">กิจกรรมที่ 2</span>
-                    <span class="small text-body-secondary">[ระบุปีที่เริ่มต้น]</span>
-                  </div>
-                  <h3 class="h5 fw-semibold mb-2">Founder of neurosob.pages.dev</h3>
-                  <p class="mb-3">
-                    เว็บไซต์รวบรวมข้อสอบเก่าและข้อสอบดัดแปลง
-                  </p>
-                  <div class="mt-auto">
-                    <p class="small text-body-secondary mb-2">
-                      [เพิ่มรายละเอียดเพิ่มเติมเกี่ยวกับเว็บไซต์]
-                    </p>
-                    <a
-                      class="accent-link fw-medium"
-                      href="https://neurosob.pages.dev"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      เปิด neurosob.pages.dev ↗
-                    </a>
-                  </div>
-                </article>
-              </div>
-
-              <div class="col-md-6">
-                <article class="surface-card project-card h-100 p-4 rounded-4 border d-flex flex-column">
-                  <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-                    <span class="badge badge-accent">กิจกรรมที่ 3</span>
-                    <span class="small text-body-secondary">[ระบุช่วงเวลา/ปีการศึกษา]</span>
-                  </div>
-                  <h3 class="h5 fw-semibold mb-2">รองประธานชมรม Beyond Cancer AC</h3>
-                  <p class="mb-0">
-                    เค้าบอกให้ผมใส่บทบาทหรือสิ่งที่ได้เรียนรู้จริง 1–2 ประโยค แต่ผมขี้เกียจครับ
-                  </p>
-                </article>
-              </div>
-            </div>
+        <section class="card words" aria-labelledby="wordsTitle">
+          <div class="words-head">
+            <h2 class="card-title" id="wordsTitle">Words</h2>
+            <span class="count" id="wordCount"></span>
           </div>
-        </div>
-      </div>
-    </section>
+          <ol class="word-list" id="wordList"></ol>
+          <p class="empty" id="wordsEmpty" hidden>No words for this year yet</p>
+        </section>
+      </aside>
+    </main>
+  </div>
 
-    <section id="contact" class="py-5">
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-lg-9">
-            <article class="surface-card contact-card p-4 p-md-5 rounded-4 border">
-              <p class="section-eyebrow mb-1">Contact</p>
-              <h2 class="h3 fw-bold section-title mb-3">ติดต่อ</h2>
-              <p class="mb-4">
-                สำหรับอาจารย์และผู้ร่วมกิจกรรมที่ต้องการติดต่อพูดคุยหรือประสานงาน
-                สามารถส่งอีเมลมาได้โดยตรงตามที่อยู่ด้านล่างครับ
-              </p>
-              <!-- แก้ไขอีเมลสำหรับติดต่อตรงนี้ -->
-              <a class="btn btn-accent" href="mailto:phufah.vib@gmail.com">
-                phufah.vib@gmail.com
-              </a>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+  <div class="tip" id="tip" role="tooltip" hidden>
+    <span class="tip-swatch" id="tipSwatch"></span>
+    <span class="tip-body">
+      <span class="tip-word" id="tipWord"></span>
+      <span class="tip-meta" id="tipMeta"></span>
+    </span>
+  </div>
 
-  <footer class="py-4 border-top">
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-lg-9 d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-body-secondary">
-          <span>Phufah Kulthawat Vibulkitvorakul</span>
-          <span>[เพิ่มข้อความท้ายหน้าเว็บหากต้องการ]</span>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <script
-    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-    crossorigin="anonymous"
-  ></script>
   <script src="script.js"></script>
 </body>
 </html>
-
